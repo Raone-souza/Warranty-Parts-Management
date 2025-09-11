@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Wpm_warranty-control")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94a8d073ece114d9628dca0c08b868e8531c6fc6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Wpm_warranty-control")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Wpm_warranty-control")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

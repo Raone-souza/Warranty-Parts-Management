@@ -1,0 +1,142 @@
+@{
+    ViewData["tittle"] = "Account page";
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>document</title>
+    <link rel="icon" href="">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #3b82f6;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900">
+    <div class="relative flex min-h-screen flex-col justify-center items-center bg-gray-900/50">
+        <div class="w-full max-w-md p-8 space-y-6 bg-gray-800 shadow-lg rounded-xl">
+            
+            <!-- Cabeçalho -->
+            <div class="text-center">
+                <h1 class="text-3xl font-bold text-white">Bem-vindo(a) de volta</h1>
+                <p class="mt-2 text-sm text-gray-400">
+                    Insira suas credenciais para acessar o Gerenciamento de Peças em Garantia.
+                </p>
+            </div>
+
+            <br/>
+
+            <!-- Formulário -->
+            <form class="space-y-6">
+                
+                <!-- Username -->
+                <div>
+                    <label for="username" class="text-sm font-medium text-gray-300">Usuário</label>
+                    <div class="mt-1">
+                        <input 
+                            id="username" 
+                            name="username" 
+                            type="text" 
+                            placeholder="Digite seu nome de usuário" 
+                            autocomplete="username" 
+                            required
+                            class="w-full px-4 py-3 text-white placeholder-gray-500 bg-gray-700 
+                                   border-gray-600 rounded-md focus:outline-none focus:ring-2 
+                                   focus:ring-offset-2 focus:ring-offset-gray-800 
+                                   focus:ring-[var(--primary-color)] focus:border-transparent"
+                        />
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="Senha" class="text-sm font-medium text-gray-300">Password</label>
+                    <div class="mt-1 relative">
+                        <input 
+                            id="password" 
+                            name="password" 
+                            type="password" 
+                            placeholder="Digite sua senha" 
+                            autocomplete="current-password" 
+                            required
+                            class="w-full px-4 py-3 pr-12 text-white placeholder-gray-500 
+                                   bg-gray-700 border-gray-600 rounded-md focus:outline-none 
+                                   focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 
+                                   focus:ring-[var(--primary-color)] focus:border-transparent"
+                        />
+                        
+                        <!-- Toggle olho -->
+                        <button 
+                            type="button" 
+                            id="togglePassword" 
+                            class="absolute inset-y-0 right-0 px-3 flex items-center 
+                                   text-gray-400 hover:text-white">
+                            <svg 
+                                id="eyeIcon" 
+                                xmlns="http://www.w3.org/2000/svg" 
+                                class="h-5 w-5" 
+                                viewBox="0 0 20 20" 
+                                fill="currentColor">
+                                <path d="M10 3C5 3 1.73 7.11 1.73 10c0 2.89 3.27 7 8.27 7s8.27-4.11 
+                                         8.27-7c0-2.89-3.27-7-8.27-7zm0 12a5 5 0 110-10 
+                                         5 5 0 010 10z"/>
+                                <path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Esqueceu a senha -->
+                <div class="flex items-center justify-between">
+                    <div class="text-sm">
+                        <a href="@Url.Action("ForgotPassword", "Account")" 
+                           class="font-medium text-[var(--primary-color)] hover:text-blue-500">
+                            Esqueceu sua senha?
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botão login -->
+                <div>
+                    <button 
+                        type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent 
+                               rounded-md shadow-sm text-sm font-medium text-white 
+                               bg-[var(--primary-color)] hover:bg-blue-700 focus:outline-none 
+                               focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 
+                               focus:ring-[var(--primary-color)]">
+                        Entrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script toggle senha -->
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            eyeIcon.innerHTML = type === 'password'
+                ? '<path d="M10 3C5 3 1.73 7.11 1.73 10c0 2.89 3.27 7 8.27 7s8.27-4.11 8.27-7c0-2.89-3.27-7-8.27-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/><path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>'
+                : '<path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 011.06 0l12.44 12.44a.75.75 0 11-1.06 1.06L3.28 3.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>';
+        });
+    </script>
+</body>
+</html>

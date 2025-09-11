@@ -6,9 +6,19 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Wpm_warranty_control.Controllers
 {
-    public class HomeController : Controller
+    public class AccountController : Controller
     {
-        public IActionResult Index()
+
+
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+
+        
+        public IActionResult ForgotPassword()
         {
             return View();
         }
